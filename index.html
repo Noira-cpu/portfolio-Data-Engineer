@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syed Ahmed Nawaz | Data Engineer: SQL, Python, PySpark & ETL/ELT Pipelines</title>
+<meta name="description" content="Syed Ahmed Nawaz: Data Engineer building scalable data pipelines with SQL, Python, PySpark and Scala. ETL/ELT, data warehousing, Kafka, CDC (Debezium), Airflow, EMR/Spark and semantic layers for AI agents.">
+<meta property="og:title" content="Syed Ahmed Nawaz | Data Engineer">
+<meta property="og:description" content="Scalable data pipelines, ETL/ELT, data warehousing, Kafka, Airflow and Spark.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--bg2:#F4F8FF;--ink:#0C1A33;--mute:#587090;--line:#E1E9F5;--blue:#2F6BFF;--teal:#00B3A4;--org:#FF8A3D;--shadow:0 1px 2px rgba(12,26,51,.05),0 8px 24px rgba(47,107,255,.09);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:92px 0}section.alt{background:var(--bg2)}
+h1,h2,h3{line-height:1.15;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 36px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--teal),var(--org));z-index:70}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1200px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{white-space:nowrap;font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;display:grid;gap:3px;align-content:center}.logo i b{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--teal))}.logo i b:nth-child(2){width:70%}.logo i b:nth-child(3){width:45%;background:var(--org)}
+.links{display:flex;gap:2px;align-items:center;white-space:nowrap}
+.links a,.links button.ks{padding:8px 11px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);transition:.2s;border:0;background:none;font-family:inherit;cursor:pointer}
+.links a:hover,.links button.ks:hover{color:var(--ink)}.links a.on{color:var(--blue);background:rgba(47,107,255,.1)}
+.links a.dl{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;margin-left:4px}
+.links button.ks{border:1px solid var(--line);margin-left:6px}
+kbd{font:600 11px/1 inherit;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:3px 6px;margin-left:4px;color:var(--mute)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 8px 20px rgba(47,107,255,.28)}
+.ghost{background:#fff;border-color:var(--line);color:var(--ink)}.ghost:hover{border-color:var(--blue)}
+#home{padding:78px 0 66px;position:relative;overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 38px}
+#home::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.75),#fff 80%)}
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center;position:relative}
+.hi{color:var(--blue);font-weight:700;margin:0 0 12px}
+h1{font-size:clamp(40px,7vw,70px);font-weight:800}
+.role{font-size:clamp(20px,3vw,28px);font-weight:700;margin:18px 0 4px;min-height:1.4em;color:var(--mute)}
+.role b{color:var(--ink)}.caret{display:inline-block;width:2px;height:1em;background:var(--blue);margin-left:3px;vertical-align:-.12em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.intro{max-width:52ch;color:var(--mute);margin:12px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.soc{display:flex;gap:10px}
+.soc a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);transition:.2s}
+.soc a:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pp{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px}
+.pn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:.3s}
+.pn i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--mute);font-style:normal;font-weight:800;font-size:14px;transition:.3s}
+.pn b{display:block;font-size:15px}.pn small{color:var(--mute);font-weight:600;font-size:12.5px}
+.pn.on{border-color:var(--blue);background:#f3f7ff;transform:translateX(6px)}.pn.on i{background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff}
+.trk{width:3px;height:22px;margin:0 0 0 30px;background:var(--line);position:relative;overflow:hidden;border-radius:2px}
+.trk i{position:absolute;left:0;width:100%;height:9px;border-radius:3px;background:linear-gradient(var(--org),var(--teal));animation:pk 2.2s linear infinite;animation-delay:calc(var(--k)*.45s)}
+@keyframes pk{0%{top:-10px}100%{top:24px}}
+.cap{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14.5px;color:var(--mute);min-height:86px}
+.cap b{display:block;color:var(--ink);margin-bottom:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;position:relative}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{color:var(--mute);font-size:14px;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#eef4ff;color:#2250c4;border:1px solid #d6e3ff;transition:.25s}
+.tag.hit{background:#fff1e6;border-color:#ffd2b0;color:#a3500c}.tag.dim{opacity:.22}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px}
+.about p{margin:0 0 16px;color:var(--mute)}.about p:first-child{color:var(--ink);font-size:18px}
+.facts{display:grid;gap:14px;align-content:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.card small{display:block;color:var(--mute);font-weight:600;margin-bottom:2px}.card strong{font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.chip{font:inherit;font-size:13.5px;font-weight:700;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--blue);color:var(--ink)}.chip[aria-selected=true],.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.search{flex:1;min-width:200px;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.search:focus,form input:focus,textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.count{color:var(--mute);font-size:13px;font-weight:600;margin:0 0 14px}
+.layer{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:10px;transition:border-color .2s}
+.layer:hover{border-color:var(--blue)}.layer b{font-size:14.5px;display:flex;gap:10px;align-items:center}
+.layer b span{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;font-size:12px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.trio .card h3{font-size:17px;margin-bottom:6px}.trio .card p{margin:0;color:var(--mute);font-size:14.5px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px;position:relative}
+.tl::after{content:"";position:absolute;left:-2px;top:0;width:2px;height:var(--p,0%);background:linear-gradient(var(--blue),var(--teal));transition:height .2s}
+.job{position:relative}.job::before{content:"";position:absolute;left:-37px;top:8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.job h3{font-size:22px}.job .meta{color:var(--mute);font-weight:600;margin:4px 0 14px}
+.job ul{margin:0 0 16px;padding-left:20px;color:var(--mute)}.job li{margin-bottom:8px}
+.ex{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.exn{position:relative;font:inherit;text-align:left;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:700;font-size:13.5px;line-height:1.35;color:var(--mute);transition:.2s;animation:pop .45s both;animation-delay:calc(var(--k)*.09s)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.exn b{display:block;font-size:12px;color:var(--blue);margin-bottom:4px}
+.exn:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--org);font-weight:800;z-index:2;background:#fff;border-radius:50%;width:16px;text-align:center;font-size:13px}
+.exn:hover{border-color:var(--blue)}.exn[aria-selected=true]{border-color:var(--blue);background:#f3f7ff;color:var(--ink);box-shadow:var(--shadow)}
+#exd{min-height:90px}#exd h3{font-size:19px;margin-bottom:6px}#exd p{margin:0;color:var(--mute);max-width:70ch}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+.proj{display:flex;flex-direction:column;border-radius:18px;padding:1px;background:linear-gradient(135deg,var(--blue),var(--teal),var(--org));box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(47,107,255,.22)}.proj[hidden]{display:none}
+.proj>div{background:#fff;border-radius:17px;padding:24px;height:100%;display:flex;flex-direction:column}
+.proj h3{font-size:19px;margin-bottom:10px}.proj p{color:var(--mute);margin:0 0 14px;font-size:15px}
+.proj .tags{margin-top:auto;margin-bottom:14px}
+.more{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--blue);cursor:pointer;text-align:left}
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;color:var(--ink);box-shadow:0 30px 80px rgba(12,26,51,.25)}
+dialog::backdrop{background:rgba(12,26,51,.35);backdrop-filter:blur(3px)}
+#pm{width:min(620px,92vw);max-height:86vh;overflow:auto}
+.mi{padding:28px}.mh{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:14px}
+.mh h3{font-size:22px}.x{border:1px solid var(--line);background:#fff;border-radius:10px;width:38px;height:38px;font-size:16px;cursor:pointer;color:var(--mute);flex:none}
+.mi ul{margin:16px 0 0;padding-left:20px;color:var(--mute)}.mi li{margin-bottom:9px}
+#pal{width:min(580px,92vw);margin:12vh auto auto}
+#pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:inherit;font-size:16px;outline:0;border-radius:20px 20px 0 0}
+#pal ul{list-style:none;margin:0;padding:8px;max-height:46vh;overflow:auto}
+#pal li{display:flex;justify-content:space-between;gap:12px;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14.5px}
+#pal li small{color:var(--mute);font-weight:600}#pal li[aria-selected=true]{background:rgba(47,107,255,.1);color:var(--blue)}
+#pal .hint{padding:10px 16px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.edu .yr{color:var(--blue);font-weight:700;font-size:14px}.edu h3{font-size:17px;margin:6px 0 4px}.edu p{margin:0;color:var(--mute);font-size:14.5px}
+.certs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.certs .card{font-weight:700;font-size:15px}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.cl a,.cl button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;text-align:left}
+.cl a:hover,.cl button:hover{color:var(--blue)}.cl small{color:var(--mute);font-weight:600}
+form{display:grid;gap:16px}label{font-weight:600;font-size:14px;display:grid;gap:6px}
+form input,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.err{color:#c0392b;font-size:13px;font-weight:500;min-height:1em}#ok{font-weight:600;min-height:1.4em}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}footer .fl{display:flex;gap:16px;flex-wrap:wrap}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;color:var(--blue)}
+#top.show{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}.rv.show{opacity:1;transform:none}
+@media(max-width:1100px){.hero,.about,.contact{grid-template-columns:1fr}.projects,.edu,.certs{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}.ex{grid-template-columns:1fr 1fr}.exn::after{display:none}.layer{grid-template-columns:1fr}
+#menu{display:block}.links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(255,255,255,.97);padding:12px 24px 18px;border-bottom:1px solid var(--line)}.links.open{display:flex}.links a.dl,.links button.ks{margin:6px 0 0;text-align:center}}
+@media(max-width:700px){section{padding:68px 0}.projects,.edu,.certs,.trio{grid-template-columns:1fr}.ex{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav aria-label="Main"><div class="wrap">
+<a href="#home" class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>Syed Ahmed Nawaz</a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links">
+<a href="#home">Home</a><a href="#about">About</a><a href="#skills">Stack</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+<button type="button" class="ks" id="kbtn">Search<kbd>Ctrl K</kbd></button>
+<a class="dl" href="Syed_Ahmed_Nawaz_Data_Engineer_Resume.docx" download>Resume</a>
+</div></div></nav>
+<main>
+<section id="home"><div class="wrap">
+<div class="hero">
+<div>
+<p class="hi">Hi, I’m</p>
+<h1>Syed Ahmed Nawaz</h1>
+<div class="role"><b id="typed"></b><span class="caret"></span></div>
+<p class="intro">Data Engineer (B.Tech, Artificial Intelligence &amp; Data Science). I integrate, model and automate scalable data pipelines, semantic layers and web applications that power AI agents, using SQL, Python, PySpark and Scala.</p>
+<div class="cta"><a class="btn primary" href="#projects">Explore my work</a><a class="btn ghost" href="Syed_Ahmed_Nawaz_Data_Engineer_Resume.docx" download>Download resume</a></div>
+<div class="soc">
+<a href="https://github.com/Syed-Ahmed-shan" target="_blank" rel="noopener" aria-label="GitHub"><svg class="i" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+<a href="https://linkedin.com/in/syed-ahmad-nawaz-31a60a271" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="i" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></svg></a>
+<a href="mailto:ahmedsyed200326@gmail.com" aria-label="Email"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a>
+</div></div>
+<div>
+<div class="pp" id="pp" role="group" aria-label="Illustration of a data pipeline. Select a stage to read about it."></div>
+<div class="cap" id="cap" aria-live="polite"></div>
+</div>
+</div>
+<div class="kpis" id="kpis"></div>
+</div></section>
+
+<section id="about" class="alt"><div class="wrap">
+<h2 class="rv">About me</h2><p class="lead rv">Ownership of the pipeline, from source to serving layer.</p>
+<div class="about">
+<div class="rv">
+<p>I’m a Data Engineer who applies core data engineering principles to integrate, model and automate scalable data pipelines, semantic layers and web applications that power AI agents.</p>
+<p>I’m strong in data integration pipelines, ETL/ELT, data security, quality engineering and data operations, building end-to-end pipelines from diverse sources (from ETL feeds to logs) with SQL, Python, PySpark and Scala.</p>
+<p>I’m solid in analytic SQL on relational databases and distributed systems, data modeling (dimensional modeling and data normalization), data warehousing business KPIs, pipeline optimization (runtime, compute cost, failure rates) and reliability engineering. I have exposure to Kafka, CDC (Debezium), EMR/Spark, Airflow, Java and full-stack web development.</p>
+</div>
+<div class="facts">
+<div class="card rv"><small>Degree</small><strong>B.Tech, Artificial Intelligence &amp; Data Science</strong></div>
+<div class="card rv" style="--d:.08s"><small>Leadership</small><strong>President, AI &amp; DS Student Association</strong></div>
+<div class="card rv" style="--d:.16s"><small>Location</small><strong>India</strong></div>
+</div></div></div></section>
+
+<section id="skills"><div class="wrap">
+<h2 class="rv">The data stack I work with</h2><p class="lead rv">My skills mapped to the layers of a data platform. Filter the map, or press <kbd>Ctrl K</kbd> to jump to any skill.</p>
+<div class="tools rv"><input class="search" id="sq" type="search" placeholder="Filter the stack, e.g. Kafka" aria-label="Filter the stack"></div>
+<p class="count rv" id="cnt" aria-live="polite"></p>
+<div id="stack"></div>
+<div class="trio rv">
+<div class="card"><h3>Pipeline runtime</h3><p>Tuned and improved how long pipelines take to run.</p></div>
+<div class="card"><h3>Compute cost</h3><p>Tuned pipelines to reduce what they cost to run.</p></div>
+<div class="card"><h3>Failure rates</h3><p>Improved reliability with reliability engineering best practices.</p></div>
+</div></div></section>
+
+<section id="experience" class="alt"><div class="wrap">
+<h2 class="rv">Experience</h2><p class="lead rv">Building and testing pipelines that ingest diverse sources.</p>
+<div class="tl" id="tl"><div class="job rv">
+<h3>Software Engineer Intern</h3><div class="meta">Adept AI Solution Ltd (UK) · Jan 2026 – Apr 2026</div>
+<ul><li>Built and tested data pipelines with SQL and Python that ingest diverse sources, applying quality engineering checks and data operations practices.</li>
+<li>Supported AI agents with backend web applications, improved pipeline runtime and failure rates, and took end-to-end ownership of assigned workflows.</li></ul>
+<div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Data pipelines</span><span class="tag">Quality engineering</span><span class="tag">Data operations</span></div>
+</div></div></div></section>
+
+<section id="projects"><div class="wrap">
+<h2 class="rv">Projects</h2><p class="lead rv">Pick a project to see its pipeline, then select any stage for details.</p>
+<div class="tools rv" id="etabs" role="tablist" aria-label="Project pipelines"></div>
+<div class="ex" id="ex" role="tablist" aria-label="Pipeline stages"></div>
+<div class="card" id="exd" aria-live="polite"></div>
+<div style="height:48px"></div>
+<div class="tools rv" id="pf" role="group" aria-label="Filter projects by technology"></div>
+<div class="projects" id="pg"></div></div></section>
+
+<section id="education" class="alt"><div class="wrap">
+<h2 class="rv">Education</h2><p class="lead rv">Academic background.</p>
+<div class="edu">
+<div class="card rv"><span class="yr">2022 – 2026</span><h3>B.Tech, Artificial Intelligence &amp; Data Science</h3><p>Viswam Engineering College, Madanapalli</p></div>
+<div class="card rv" style="--d:.08s"><span class="yr">2020 – 2022</span><h3>Intermediate (MPC)</h3><p>Bharathi Junior College, Madanapalle</p></div>
+<div class="card rv" style="--d:.16s"><span class="yr">2019 – 2020</span><h3>Schooling</h3><p>Indian Public School, Madanapalle</p></div>
+</div>
+<h2 class="rv" style="margin-top:72px;font-size:28px">Certifications &amp; leadership</h2>
+<div class="certs" style="margin-top:24px">
+<div class="card rv">IBM Cloud Fundamentals</div><div class="card rv" style="--d:.06s">NPTEL Software Engineering</div><div class="card rv" style="--d:.12s">MERN Stack (AlgoPrep)</div><div class="card rv" style="--d:.18s">Java Automation Testing (QSpiders)</div>
+</div>
+<div class="card rv"><strong>President, AI &amp; DS Student Association</strong><br><span style="color:var(--mute)">Led student technical activities with ownership and collaboration.</span></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<h2 class="rv">Contact</h2><p class="lead rv">Open to data engineer roles. Send a message or reach out directly.</p>
+<div class="contact">
+<div class="cl rv">
+<button type="button" id="copy"><span>ahmedsyed200326@gmail.com</span><small id="cm">Copy</small></button>
+<a href="tel:+918019262003"><span>+91 8019262003</span><small>Call</small></a>
+<a href="https://linkedin.com/in/syed-ahmad-nawaz-31a60a271" target="_blank" rel="noopener"><span>LinkedIn</span><small>Open</small></a>
+<a href="https://github.com/Syed-Ahmed-shan" target="_blank" rel="noopener"><span>GitHub</span><small>Open</small></a>
+</div>
+<form id="f" class="rv" novalidate>
+<label>Name<input id="n" autocomplete="name"><span class="err" id="en"></span></label>
+<label>Email<input id="e" type="email" autocomplete="email"><span class="err" id="ee"></span></label>
+<label>Message<textarea id="m"></textarea><span class="err" id="em"></span></label>
+<button class="btn primary" type="submit" style="justify-self:start">Send message</button>
+<div id="ok" role="status"></div>
+</form></div></div></section>
+</main>
+<footer><div class="wrap">
+<span>© <span id="yr">2026</span> Syed Ahmed Nawaz</span>
+<div class="fl"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="https://github.com/Syed-Ahmed-shan" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/syed-ahmad-nawaz-31a60a271" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+<button id="top" aria-label="Back to top"><svg class="i" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg></button>
+
+<dialog id="pm" aria-labelledby="pt"><div class="mi"><div class="mh"><h3 id="pt"></h3><button type="button" class="x" id="px" aria-label="Close">✕</button></div><div id="pb"></div></div></dialog>
+<dialog id="pal" aria-label="Search"><input id="pq" type="text" placeholder="Search sections, projects, skills…" aria-label="Search" autocomplete="off"><ul id="pl" role="listbox"></ul><div class="hint">↑ ↓ to move · Enter to open · Esc to close</div></dialog>
+
+<script>
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,$=function(i){return document.getElementById(i)};
+var esc=function(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+var H=[["Sources","ETL feeds to logs","Ingests diverse sources, from ETL feeds to logs, with SQL, Python and PySpark."],
+["Ingest","Kafka · CDC (Debezium)","Streams changes with Kafka and CDC (Debezium) and builds data integration pipelines."],
+["Transform","SQL · Python · PySpark · Scala","Builds ETL/ELT pipelines with SQL, Python, PySpark and Scala, with quality engineering checks."],
+["Warehouse","Dimensional modeling","Loads data into a data warehouse using dimensional modeling and data normalization."],
+["Serve","KPIs · semantic layer · AI agents","Reports business KPIs and maintains the semantic layer and knowledge bases that help AI agents deliver accurate, low-latency answers."]];
+var L=[["Sources & ingestion","Data Integration|Kafka|CDC (Debezium)"],
+["Processing","Data Pipelines|ETL/ELT|Spark|EMR|PySpark|Scala|Python|Java|SQL (Analytic SQL)|Distributed Systems"],
+["Orchestration & operations","Airflow|Data Operations|Pipeline Optimization|Reliability Engineering|Continuous Improvement"],
+["Storage & modeling","Data Modeling|Dimensional Modeling|Normalization|Data Warehousing"],
+["Trust & quality","Data Security|Quality Engineering"],
+["Serving & AI","Business KPIs|Semantic Layer|Knowledge Bases|AI Agents"],
+["Web & tools","Backend and Frontend Web Applications|Internal Tools|REST APIs|Git/GitHub"]];
+var X=[["AI CRM Assistant for Healthcare Professionals",[["Diverse sources","Ingested diverse sources into the pipelines."],["ETL/ELT pipelines","Designed and built end-to-end pipelines with SQL, Python and PySpark, using ETL/ELT and data integration pipelines."],["Semantic layer & knowledge bases","Built and maintained the semantic layer and knowledge bases that help AI agents deliver accurate, low-latency answers."],["AI agents","AI agents draw on the semantic layer and knowledge bases to answer accurately with low latency."],["Web apps & internal tools","Developed backend and frontend web applications in Python and Java for AI agents and internal tools, and took end-to-end ownership."]]],
+["Heart Disease Prediction System",[["Patient data","The source data: patient records to clean and load."],["ETL/ELT with Spark","Built ETL/ELT pipelines with PySpark, Spark and Scala to clean and load patient data."],["Data warehouse","Loaded the data into a data warehouse using dimensional modeling and data normalization."],["Analytic SQL & KPIs","Wrote analytic SQL on relational databases and reported business KPIs."],["Quality, security & tuning","Added quality engineering checks and data security controls, and tuned pipeline runtime, compute cost and failure rates with reliability engineering best practices and continuous improvement."]]],
+["Employee Management System",[["Relational databases","Modeled relational databases with data modeling, normalization and analytic SQL for a distributed system of employee records."],["Kafka + CDC (Debezium)","Streamed changes with Kafka and CDC (Debezium)."],["Airflow scheduling","Scheduled pipelines on Airflow."],["EMR / Spark","Processed data with EMR/Spark for data operations."],["Optimization & teamwork","Applied process engineering and pipeline optimization, evaluated emerging technologies to improve scalability, and collaborated with fellow engineers in a fast-paced team."]]]];
+var P=[["AI CRM Assistant for Healthcare Professionals","End-to-end pipelines and a semantic layer that help AI agents answer accurately.","Python|SQL|Semantic Layer|AI Agents","SQL|PySpark|AI Agents",["Designed and built end-to-end pipelines ingesting diverse sources with SQL, Python and PySpark, using ETL/ELT and data integration pipelines","Built and maintained the semantic layer and knowledge bases that help AI agents deliver accurate, low-latency answers","Developed backend and frontend web applications in Python and Java for AI agents and internal tools","Took end-to-end ownership"]],
+["Heart Disease Prediction System","ETL/ELT pipelines on Spark that load patient data into a data warehouse.","PySpark|SQL|Data Warehousing|Scala","PySpark|SQL",["Built ETL/ELT pipelines with PySpark, Spark and Scala to clean and load patient data into a data warehouse using dimensional modeling and data normalization","Wrote analytic SQL on relational databases and reported business KPIs, with quality engineering checks and data security controls","Tuned pipeline runtime, compute cost and failure rates, applying reliability engineering best practices and continuous improvement"]],
+["Employee Management System","A distributed data system with CDC streaming, Airflow scheduling and EMR/Spark processing.","SQL|Kafka|Debezium CDC|Airflow|EMR","SQL|Kafka|Airflow",["Modeled relational databases with data modeling, normalization and analytic SQL for a distributed system of employee records","Streamed changes with Kafka and CDC (Debezium), and scheduled pipelines on Airflow with EMR/Spark for data operations","Applied process engineering and pipeline optimization, evaluated emerging technologies to improve scalability, and collaborated with fellow engineers in a fast-paced team"]]];
+var nSk=L.reduce(function(a,l){return a+l[1].split("|").length},0);
+var K=[[P.length,"Projects"],[4,"Months as a software engineering intern"],[nSk,"Skills across "+L.length+" stack layers"],[4,"Certifications"]];
+$("kpis").innerHTML=K.map(function(k,i){return '<div class="kpi rv" style="--d:'+i*.07+'s"><b data-n="'+k[0]+'">'+(RM?k[0]:0)+'</b><span>'+k[1]+'</span></div>'}).join("");
+// hero pipeline
+var hi=0,ht;
+$("pp").innerHTML=H.map(function(h,i){return '<button type="button" class="pn" data-i="'+i+'"><i>'+(i+1)+'</i><div><b>'+h[0]+'</b><small>'+esc(h[1])+'</small></div></button>'+(i<H.length-1?'<div class="trk" aria-hidden="true" style="--k:'+i+'"><i></i></div>':'')}).join("");
+var pns=[].slice.call(document.querySelectorAll(".pn"));
+function hsel(i){hi=i;pns.forEach(function(b,j){b.classList.toggle("on",j===i)});$("cap").innerHTML="<b>"+H[i][0]+"</b>"+esc(H[i][2])}
+pns.forEach(function(b,i){b.onclick=b.onfocus=function(){hsel(i);clearInterval(ht)}});
+hsel(0);if(!RM)ht=setInterval(function(){hsel((hi+1)%H.length)},2600);
+// stack map
+var hlk="";
+$("stack").innerHTML=L.map(function(l,i){return '<div class="layer rv" style="--d:'+i*.04+'s"><b><span>'+(i+1)+'</span>'+esc(l[0])+'</b><div class="tags"></div></div>'}).join("");
+var lt=[].slice.call(document.querySelectorAll(".layer .tags"));
+function drawStack(){var q=$("sq").value.trim().toLowerCase(),n=0;lt.forEach(function(el,i){el.innerHTML=L[i][1].split("|").map(function(x){var m=!q||x.toLowerCase().indexOf(q)>-1;if(m)n++;return '<span class="tag'+(m?'':' dim')+(x===hlk?' hit':'')+'">'+esc(x)+'</span>'}).join("")});
+$("cnt").textContent=q?"Matching "+n+" of "+nSk+" skills":"Showing all "+nSk+" skills"}
+$("sq").oninput=function(){hlk="";drawStack()};drawStack();
+// project pipeline explorer
+var xi=0,xs=0;
+$("etabs").innerHTML=X.map(function(x,i){return '<button type="button" class="chip" role="tab" aria-selected="'+(i===0)+'">'+esc(x[0])+'</button>'}).join("");
+function drawEx(){var nodes=X[xi][1];$("ex").innerHTML=nodes.map(function(n,i){return '<button type="button" class="exn" role="tab" style="--k:'+i+'" aria-selected="'+(i===xs)+'"><b>Stage '+(i+1)+'</b>'+esc(n[0])+'</button>'}).join("");$("exd").innerHTML='<h3>'+esc(nodes[xs][0])+'</h3><p>'+esc(nodes[xs][1])+'</p>';[].forEach.call($("etabs").children,function(b,j){b.setAttribute("aria-selected",j===xi)})}
+$("etabs").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;xi=[].indexOf.call($("etabs").children,b);xs=0;drawEx()};
+$("ex").onclick=function(e){var b=e.target.closest(".exn");if(!b)return;xs=[].indexOf.call($("ex").children,b);var s=[].map.call($("ex").children,function(c,j){c.setAttribute("aria-selected",j===xs);return 0});$("exd").innerHTML='<h3>'+esc(X[xi][1][xs][0])+'</h3><p>'+esc(X[xi][1][xs][1])+'</p>'};
+$("ex").onkeydown=function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var n=(xs+(e.key==="ArrowRight"?1:4))%5;xs=n;var c=$("ex").children;[].forEach.call(c,function(b,j){b.setAttribute("aria-selected",j===n)});$("exd").innerHTML='<h3>'+esc(X[xi][1][n][0])+'</h3><p>'+esc(X[xi][1][n][1])+'</p>';c[n].focus()}};
+drawEx();
+// project cards + filter + modal
+var t=function(a){return a.split("|").map(function(x){return '<span class="tag">'+esc(x)+'</span>'}).join("")};
+$("pg").innerHTML=P.map(function(p,i){return '<article class="proj rv" data-f="'+p[3]+'" style="--d:'+i*.08+'s"><div><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p><div class="tags">'+t(p[2])+'</div><button type="button" class="more" data-i="'+i+'">View details</button></div></article>'}).join("");
+$("pf").innerHTML=["All","SQL","PySpark","Kafka","Airflow","AI Agents"].map(function(c){return '<button type="button" class="chip" aria-pressed="'+(c==="All")+'">'+c+'</button>'}).join("");
+$("pf").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;var c=b.textContent;[].forEach.call($("pf").children,function(x){x.setAttribute("aria-pressed",x===b)});[].forEach.call($("pg").children,function(a){a.hidden=!(c==="All"||a.dataset.f.split("|").indexOf(c)>-1)})};
+var pm=$("pm");
+function openP(i){var p=P[i];$("pt").textContent=p[0];$("pb").innerHTML='<p style="margin:0 0 14px;color:var(--mute)">'+esc(p[1])+'</p><div class="tags">'+t(p[2])+'</div><ul>'+p[4].map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>';if(!pm.open)pm.showModal()}
+$("pg").onclick=function(e){var b=e.target.closest(".more");if(b)openP(+b.dataset.i)};
+$("px").onclick=function(){pm.close()};pm.addEventListener("click",function(e){if(e.target===pm)pm.close()});
+// command palette
+var go=function(id){var el=$(id);if(el)el.scrollIntoView({behavior:RM?"auto":"smooth"})};
+var SEC=[["home","Home"],["about","About"],["skills","Stack"],["experience","Experience"],["projects","Projects"],["education","Education"],["contact","Contact"]],PI=[];
+SEC.forEach(function(s){PI.push({t:"Go to "+s[1],k:"Section",run:function(){go(s[0])}})});
+P.forEach(function(p,i){PI.push({t:p[0],k:"Project",run:function(){go("projects");openP(i)}})});
+L.forEach(function(l){l[1].split("|").forEach(function(sk){PI.push({t:sk,k:"Skill · "+l[0],run:function(){$("sq").value="";hlk=sk;drawStack();go("skills")}})})});
+PI.push({t:"Download resume",k:"Action",run:function(){var a=document.createElement("a");a.href="Syed_Ahmed_Nawaz_Data_Engineer_Resume.docx";a.download="";document.body.appendChild(a);a.click();a.remove()}});
+PI.push({t:"Copy email address",k:"Action",run:function(){$("copy").click();go("contact")}});
+PI.push({t:"Open GitHub",k:"Link",run:function(){open("https://github.com/Syed-Ahmed-shan","_blank","noopener")}});
+PI.push({t:"Open LinkedIn",k:"Link",run:function(){open("https://linkedin.com/in/syed-ahmad-nawaz-31a60a271","_blank","noopener")}});
+var pal=$("pal"),sel=0,res=[];
+function drawPal(){var q=$("pq").value.trim().toLowerCase();res=PI.filter(function(x){return!q||(x.t+" "+x.k).toLowerCase().indexOf(q)>-1}).slice(0,9);if(sel>=res.length)sel=0;
+$("pl").innerHTML=res.length?res.map(function(x,i){return '<li role="option" data-i="'+i+'" aria-selected="'+(i===sel)+'"><span>'+esc(x.t)+'</span><small>'+esc(x.k)+'</small></li>'}).join(""):'<li style="cursor:default;color:var(--mute)">No results</li>'}
+function runSel(i){var x=res[i];if(!x)return;pal.close();setTimeout(x.run,60)}
+function openPal(){sel=0;$("pq").value="";drawPal();if(!pal.open)pal.showModal();$("pq").focus()}
+$("kbtn").onclick=function(){$("links").classList.remove("open");openPal()};
+$("pq").oninput=function(){sel=0;drawPal()};
+$("pq").onkeydown=function(e){if(e.key==="ArrowDown"){e.preventDefault();sel=Math.min(sel+1,res.length-1);drawPal()}else if(e.key==="ArrowUp"){e.preventDefault();sel=Math.max(sel-1,0);drawPal()}else if(e.key==="Enter"){e.preventDefault();runSel(sel)}};
+$("pl").onclick=function(e){var li=e.target.closest("li[data-i]");if(li)runSel(+li.dataset.i)};
+pal.addEventListener("click",function(e){if(e.target===pal)pal.close()});
+addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();pal.open?pal.close():openPal()}});
+// typed roles
+var R=["Data Engineer","ETL/ELT Pipelines","SQL, Python & PySpark","Data Warehousing"],ri=0,ci=0,del=false,ty=$("typed");
+if(RM){ty.textContent=R[0]}else{(function tick(){var w=R[ri];ci+=del?-1:1;ty.textContent=w.slice(0,ci);var s=del?35:70;if(!del&&ci===w.length){del=true;s=1400}else if(del&&ci===0){del=false;ri=(ri+1)%R.length;s=300}setTimeout(tick,s)})()}
+// reveal + counters
+function count(el){var n=+el.dataset.n;if(RM){el.textContent=n;return}var s=performance.now();(function f(now){var p=Math.min(1,(now-s)/900);el.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(f)})(s)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");var b=e.target.querySelector("[data-n]");if(b)count(b);io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+// scroll spy / progress
+var secs=[].slice.call(document.querySelectorAll("main section")),ls=[].slice.call(document.querySelectorAll(".links a:not(.dl)")),bar=$("bar"),tl=$("tl"),topBtn=$("top");
+function sc(){var h=document.documentElement,y=window.scrollY;bar.style.width=(y/(h.scrollHeight-innerHeight)*100)+"%";var cur=secs[0].id;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.35)cur=s.id});ls.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+cur)});var r=tl.getBoundingClientRect();tl.style.setProperty("--p",Math.max(0,Math.min(100,(innerHeight*.6-r.top)/r.height*100))+"%");topBtn.classList.toggle("show",y>700)}
+addEventListener("scroll",sc,{passive:true});sc();
+topBtn.onclick=function(){scrollTo({top:0,behavior:RM?"auto":"smooth"})};
+var mb=$("menu"),lk=$("links");
+mb.onclick=function(){var o=lk.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+[].slice.call(lk.querySelectorAll("a")).forEach(function(a){a.addEventListener("click",function(){lk.classList.remove("open");mb.setAttribute("aria-expanded","false")})});
+// copy email + form
+$("copy").onclick=function(){var m="ahmedsyed200326@gmail.com",d=function(x){$("cm").textContent=x;setTimeout(function(){$("cm").textContent="Copy"},1800)};
+if(navigator.clipboard){navigator.clipboard.writeText(m).then(function(){d("Copied")},function(){d("Press Ctrl+C")})}else{d("Press Ctrl+C")}};
+var f=$("f"),ok=$("ok");
+f.onsubmit=function(ev){ev.preventDefault();var n=f.n.value.trim(),e=f.e.value.trim(),m=f.m.value.trim(),bad=false;
+function set(id,msg){$(id).textContent=msg;if(msg)bad=true}
+set("en",n?"":"Enter your name.");set("ee",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)?"":"Enter a valid email address.");set("em",m.length>=10?"":"Write a message of at least 10 characters.");
+if(bad){ok.style.color="#c0392b";ok.textContent="Fix the highlighted fields and try again.";return}
+ok.style.color="#0f8a7d";ok.textContent="Opening your email app with the message filled in. Send it from there.";
+location.href="mailto:ahmedsyed200326@gmail.com?subject="+encodeURIComponent("Portfolio message from "+n)+"&body="+encodeURIComponent(m+"\n\n"+n+" ("+e+")")};
+</script>
+</body>
+</html>
